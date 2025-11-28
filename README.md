@@ -26,3 +26,81 @@ Perfect for **portfolio**, **interviews**, and **IoT development**.
 
 ## 🏗 Architecture
 
+
+               ┌──────────────────────────────┐
+               │  Frontend / API Client       │
+               └──────────────────────────────┘
+                            │ REST API
+                            ▼
+                 ┌────────────────────┐
+                 │     FastAPI App    │
+                 │ (Device + Telemetry)
+                 └────────────────────┘
+                     ▲          ▲
+      MQTT Messages  │          │  SQLAlchemy
+                     │          │
+        ┌────────────────┐   ┌─────────────────┐
+        │ MQTT Consumer  │   │ PostgreSQL (DB)  │
+        │ Mosquitto      │   └─────────────────┘
+        └────────────────┘
+                     │
+                     ▼
+           ┌────────────────┐
+           │   Redis Cache  │
+           └────────────────┘
+
+---
+
+## 📂 Project Structure
+
+
+---
+
+# 🚀 How to Run the Project
+
+## 1️⃣ Install Docker Desktop  
+https://www.docker.com/products/docker-desktop/
+
+## 2️⃣ Start all services  
+```bash
+docker compose up --build -d
+
+---
+
+# 🚀 How to Run the Project
+
+## 1️⃣ Install Docker Desktop  
+https://www.docker.com/products/docker-desktop/
+
+## 2️⃣ Start all services  
+```bash
+docker compose up --build -d
+{
+  "name": "Temp Sensor",
+  "device_id": "device-001",
+  "meta": { "location": "Room 1" }
+}
+{
+  "id": 1,
+  "name": "Temp Sensor",
+  "device_id": "device-001",
+  "meta": { "location": "Room 1" }
+}
+{
+  "device_id": "device-001",
+  "payload": {
+    "temp": 72,
+    "humidity": 40
+  }
+}
+{
+  "id": 1,
+  "device_id": "device-001",
+  "payload": { "temp": 72, "humidity": 40 },
+  "timestamp": "2025-11-29T10:12:00"
+}
+docker compose exec mqtt sh -c \
+'mosquitto_pub -h localhost -t "devices/device-001/telemetry" -m "{\"temp\":88,\"humidity\":33}"'
+docker compose logs backend --tail=50
+MQTT connected
+Ingested telemetry for device-001
