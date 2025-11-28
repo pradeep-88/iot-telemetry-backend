@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+
+# Env
+.env
+
+# Docker volumes
+*/pgdata/
+volumes/
+data/
+
+# Editor
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
